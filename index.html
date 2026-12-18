@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Байт-Бюро — Школа программирования для подростков</title>
+    <meta name="description" content="Научим ребёнка программировать на Python, создавать сайты и игры. Возраст 12-17 лет. Пробное занятие бесплатно!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{GA4_ID}}"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', '{{GA4_ID}}', { 'debug_mode': true });
+    </script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <a href="index.html">
+                        <span class="logo-icon">&lt;/&gt;</span>
+                        <span class="logo-text">Байт-Бюро</span>
+                    </a>
+                </div>
+                <button class="burger" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="menu">
+                    <li><a href="courses.html">Курсы</a></li>
+                    <li><a href="intensive.html">Интенсив</a></li>
+                    <li><a href="projects.html">Проекты</a></li>
+                    <li><a href="about.html">О школе</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                    <li><a href="challenge.html" class="challenge-link">Задача дня</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Научим программировать <span class="highlight">за 3 месяца</span></h1>
+                    <p class="hero-subtitle">Курсы Python, веб-разработки, создания игр и ИИ для подростков 12–17 лет</p>
+                    <div class="hero-cta">
+                        <button class="btn btn-primary cta-button" data-button-id="hero_trial" data-button-name="Записаться на пробное" data-section="hero" onclick="location.href='contacts.html'">Записаться на пробное занятие</button>
+                        <button class="btn btn-secondary cta-button" data-button-id="hero_challenge" data-button-name="Задача дня" data-section="hero" onclick="location.href='challenge.html'">Решить задачу дня</button>
+                    </div>
+                    <div class="hero-features">
+                        <div class="feature-item">
+                            <span class="feature-icon">+</span>
+                            <span>Пробное занятие бесплатно</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">+</span>
+                            <span>Занятия онлайн в группах 4–6 человек</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">+</span>
+                            <span>От 6 200 ₽/мес</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Section -->
+        <section class="courses-preview" id="courses">
+            <div class="container">
+                <h2 class="section-title">Наши направления</h2>
+                <div class="courses-grid">
+                    <div class="course-card">
+                        <div class="course-icon">Python</div>
+                        <h3>Python</h3>
+                        <p class="course-age">12–17 лет</p>
+                        <p>Основы программирования, алгоритмы, создание приложений и игр на самом популярном языке</p>
+                        <a href="python.html" class="btn btn-outline cta-button" data-button-id="course_python" data-button-name="Подробнее Python" data-section="courses_preview">Подробнее</a>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-icon">Web</div>
+                        <h3>Веб-разработка</h3>
+                        <p class="course-age">13–17 лет</p>
+                        <p>HTML, CSS, JavaScript — создаём сайты, landing pages и интерактивные веб-приложения</p>
+                        <a href="courses.html" class="btn btn-outline cta-button" data-button-id="course_web" data-button-name="Подробнее Веб" data-section="courses_preview">Подробнее</a>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-icon">Godot</div>
+                        <h3>Игры на Godot</h3>
+                        <p class="course-age">12–16 лет</p>
+                        <p>Разработка 2D и 3D игр в движке Godot с нуля до публикации</p>
+                        <a href="courses.html" class="btn btn-outline cta-button" data-button-id="course_godot" data-button-name="Подробнее Godot" data-section="courses_preview">Подробнее</a>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-icon">AI</div>
+                        <h3>ИИ на Python</h3>
+                        <p class="course-age">14–17 лет</p>
+                        <p>Машинное обучение, нейросети, работа с данными и создание умных приложений</p>
+                        <a href="courses.html" class="btn btn-outline cta-button" data-button-id="course_ai" data-button-name="Подробнее ИИ" data-section="courses_preview">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Intensive Banner -->
+        <section class="intensive-banner">
+            <div class="container">
+                <div class="banner-content">
+                    <div class="banner-text">
+                        <h2>Интенсив «Игра за 7 дней»</h2>
+                        <p>2–8 января 2027 • Создайте свою первую игру на зимних каникулах!</p>
+                        <p class="banner-price">12 900 ₽</p>
+                    </div>
+                    <button class="btn btn-primary cta-button" data-button-id="intensive_banner" data-button-name="Записаться на интенсив" data-section="intensive_banner" onclick="location.href='intensive.html'">Узнать подробнее</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits Section -->
+        <section class="benefits">
+            <div class="container">
+                <h2 class="section-title">Почему выбирают Байт-Бюро</h2>
+                <div class="benefits-grid">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">Преподаватели</div>
+                        <h3>Практикующие преподаватели</h3>
+                        <p>Наши учителя — действующие программисты с опытом работы в IT</p>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">Проекты</div>
+                        <h3>Проектный подход</h3>
+                        <p>Каждый модуль завершается созданием реального проекта для портфолио</p>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">Группы</div>
+                        <h3>Малые группы</h3>
+                        <p>4–6 человек в группе — преподаватель уделяет внимание каждому</p>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">Онлайн</div>
+                        <h3>Онлайн-формат</h3>
+                        <p>Занимайтесь из любой точки мира в удобное время</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="container">
+                <h2>Готовы начать обучение?</h2>
+                <p>Оставьте заявку на бесплатное пробное занятие, и мы подберём подходящий курс</p>
+                <button class="btn btn-primary btn-large cta-button" data-button-id="footer_cta" data-button-name="Записаться на пробное" data-section="cta_section" onclick="location.href='contacts.html'">Записаться на пробное занятие</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <span class="logo-icon">&lt;/&gt;</span>
+                        <span class="logo-text">Байт-Бюро</span>
+                    </div>
+                    <p>Школа программирования для подростков 12–17 лет</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="courses.html">Курсы</a></li>
+                        <li><a href="intensive.html">Интенсив</a></li>
+                        <li><a href="projects.html">Проекты</a></li>
+                        <li><a href="about.html">О школе</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><a href="contacts.html">Оставить заявку</a></li>
+                        <li><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+                        <li><a href="mailto:info@byte-bureau.ru">info@byte-bureau.ru</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Байт-Бюро. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
