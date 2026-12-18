@@ -280,8 +280,18 @@ function initContactForm() {
             return;
         }
         
-        // Prepare form data
-        const formData = new FormData(form);
+        // Prepare form data as JSON
+        const formDataObj = {
+            name: name,
+            phone: phone,
+            email: email,
+            age: age,
+            course: course,
+            utm_source: utm.utm_source,
+            utm_medium: utm.utm_medium,
+            utm_campaign: utm.utm_campaign,
+            utm_content: utm.utm_content
+        };
         
         // Submit to Google Apps Script
         const scriptURL = 'https://script.google.com/macros/s/AKfycbzc0NXAaWpyYv99-fyYNbs3Z8lRCwezjddtQtHk83msGfbVtTbwcwaZmWaArfRzuHLiWA/exec';
@@ -289,22 +299,20 @@ function initContactForm() {
         try {
             const response = await fetch(scriptURL, {
                 method: 'POST',
-                body: new URLSearchParams(formData).toString(),
+                body: JSON.stringify(formDataObj),
                 headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
+                    'Content-Type': 'application/json'
                 }
             });
             
             const result = await response.json();
             
-            if (result.ok) {
-                showFormMessage('success', `Готово! Заявка № ${result.request_id} принята. Мы свяжемся с вами в течение 24 часов.`);
-                trackGenerateLead(result.request_id, course);
+            if (result.success) {
+                showFormMessage('success', `Готово! Заявка принята (${result.timestamp}). Мы свяжемся с вами в течение 24 часов.`);
+                trackGenerateLead(course, course);
                 
-                // Reset form and regenerate request_id
+                // Reset form
                 form.reset();
-                const newRequestId = generateRequestId();
-                document.getElementById('request_id').value = newRequestId;
                 
                 // Re-populate UTM
                 document.getElementById('utm_source').value = utm.utm_source;

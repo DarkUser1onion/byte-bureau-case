@@ -260,10 +260,10 @@
     background: linear-gradient(135deg, #FFFFFF 0%, #FAFAFA 100%);
     padding: 2.5rem;
     border-radius: 20px;
-    box-shadow: 0 8px 32px rgba(27, 34, 64, 0.08);
+    box-shadow: 0 10px 40px rgba(27, 34, 64, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
     text-align: center;
     transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-    border: 1px solid rgba(27, 34, 64, 0.05);
+    border: 1px solid rgba(27, 34, 64, 0.08);
     position: relative;
     overflow: hidden;
 }
@@ -282,7 +282,7 @@
 
 .course-card:hover {
     transform: translateY(-12px);
-    box-shadow: 0 20px 60px rgba(27, 34, 64, 0.15);
+    box-shadow: 0 30px 80px rgba(27, 34, 64, 0.2), 0 5px 15px rgba(0, 0, 0, 0.1);
 }
 
 .course-card:hover::before {
@@ -378,6 +378,19 @@
     position: relative;
     z-index: 1;
     font-size: 1.1rem;
+}
+
+/* ========== COURSE CARDS - SHADOW ENHANCEMENT ========== */
+.course-card,
+.course-card-full {
+    box-shadow: 0 15px 50px rgba(0,0,0,0.12) !important;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.course-card:hover,
+.course-card-full:hover {
+    box-shadow: 0 30px 70px rgba(0,0,0,0.18) !important;
+    transform: translateY(-18px) !important;
 }
 
 /* ========== FOOTER ========== */
@@ -535,5 +548,28 @@
     
     .hero-features {
         gap: 1rem;
+    }
+}
+
+
+/* ========== ULTRA-SMALL DEVICES (375px) ========== */
+@media (max-width: 375px) {
+    .btn {
+        padding: 0.75rem 1.5rem;
+        font-size: 0.9rem;
+        min-height: 44px;
+    }
+    
+    .btn-large {
+        padding: 1rem 1.5rem;
+        font-size: 0.95rem;
+    }
+    
+    .btn-primary {
+        box-shadow: 0 10px 30px rgba(224, 71, 59, 0.25);
+    }
+    
+    .btn-primary:hover {
+        box-shadow: 0 15px 40px rgba(224, 71, 59, 0.35);
     }
 }
