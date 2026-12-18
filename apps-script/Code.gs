@@ -1,13 +1,16 @@
-const SPREADSHEET_ID = '1MG50DHhuF7OsVACl2KPТpL7qKvhdoVWhBПbТpUvA680';
-const SHEET_NAME = 'Sheet1'; // Измените если название вкладки другое
+const SPREADSHEET_ID = '1MG50DHhuF7OsVACl2KPTpL7qKvhdoVWhBPbTpUvA680';
+const SHEET_NAME = 'leads';
 
 function doPost(e) {
   try {
-    // Парсим FormData параметры
     const data = e.parameter;
+    Logger.log('Received data:', JSON.stringify(data));
     
     const spreadsheet = SpreadsheetApp.openById(SPREADSHEET_ID);
+    Logger.log('Spreadsheet opened');
+    
     const sheet = spreadsheet.getSheetByName(SHEET_NAME);
+    Logger.log('Sheet found:', sheet ? 'yes' : 'no');
     
     if (!sheet) {
       return ContentService.createTextOutput(
@@ -18,7 +21,6 @@ function doPost(e) {
     const timestamp = new Date();
     const requestId = 'REQ-' + timestamp.getTime();
     
-    // Порядок колонок: request_id, created_at, name, email, phone, age, course, utm_source, utm_medium, utm_campaign, utm_content
     const newRow = [
       requestId,
       timestamp,
@@ -33,7 +35,9 @@ function doPost(e) {
       data.utm_content || ''
     ];
     
+    Logger.log('Appending row:', JSON.stringify(newRow));
     sheet.appendRow(newRow);
+    Logger.log('Row appended successfully');
     
     return ContentService.createTextOutput(
       JSON.stringify({ 
@@ -45,6 +49,7 @@ function doPost(e) {
     ).setMimeType(ContentService.MimeType.JSON);
     
   } catch (error) {
+    Logger.log('Error:', error.toString());
     return ContentService.createTextOutput(
       JSON.stringify({ 
         success: false, 
