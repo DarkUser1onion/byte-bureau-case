@@ -280,29 +280,25 @@ function initContactForm() {
             return;
         }
         
-        // Prepare form data as JSON
-        const formDataObj = {
-            name: name,
-            phone: phone,
-            email: email,
-            age: age,
-            course: course,
-            utm_source: utm.utm_source,
-            utm_medium: utm.utm_medium,
-            utm_campaign: utm.utm_campaign,
-            utm_content: utm.utm_content
-        };
+        // Prepare form data as FormData (не требует preflight для CORS)
+        const formData = new FormData();
+        formData.append('name', name);
+        formData.append('phone', phone);
+        formData.append('email', email);
+        formData.append('age', age);
+        formData.append('course', course);
+        formData.append('utm_source', utm.utm_source);
+        formData.append('utm_medium', utm.utm_medium);
+        formData.append('utm_campaign', utm.utm_campaign);
+        formData.append('utm_content', utm.utm_content);
         
-        // Submit to Google Apps Script
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbzc0NXAaWpyYv99-fyYNbs3Z8lRCwezjddtQtHk83msGfbVtTbwcwaZmWaArfRzuHLiWA/useFunctionExecutionApi';
+        // Submit to Google Apps Script с /exec (работает с FormData)
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbzc0NXAaWpyYv99-fyYNbs3Z8lRCwezjddtQtHk83msGfbVtTbwcwaZmWaArfRzuHLiWA/exec';
         
         try {
             const response = await fetch(scriptURL, {
                 method: 'POST',
-                body: JSON.stringify(formDataObj),
-                headers: {
-                    'Content-Type': 'application/json'
-                }
+                body: formData
             });
             
             const result = await response.json();

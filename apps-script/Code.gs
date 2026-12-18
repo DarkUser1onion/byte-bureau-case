@@ -1,9 +1,10 @@
-const SPREADSHEET_ID = '1MG50DHhuF7OsVACl2KPTpL7qKvhdoVWhBPbTpUvA680';
+const SPREADSHEET_ID = '1MG50DHhuF7OsVACl2KPТpL7qKvhdoVWhBПbТpUvA680';
 const SHEET_NAME = 'leads';
 
 function doPost(e) {
   try {
-    const data = JSON.parse(e.postData.contents);
+    // Парсим FormData параметры (от fetch с FormData)
+    const data = e.parameter;
     
     const spreadsheet = SpreadsheetApp.openById(SPREADSHEET_ID);
     const sheet = spreadsheet.getSheetByName(SHEET_NAME);
