@@ -1,0 +1,29 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Geometric Pattern Background -->
+  <rect width="1920" height="1080" fill="#0a0908"/>
+  
+  <!-- Subtle Grid Pattern -->
+  <pattern id="grid" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+    <path d="M 80 0 L 0 0 0 80" fill="none" stroke="rgba(229, 185, 140, 0.03)" stroke-width="1"/>
+  </pattern>
+  <rect width="1920" height="1080" fill="url(#grid)"/>
+  
+  <!-- Decorative Circles -->
+  <circle cx="1600" cy="200" r="300" fill="url(#goldGradient)" opacity="0.08"/>
+  <circle cx="300" cy="800" r="250" fill="url(#goldGradient)" opacity="0.06"/>
+  
+  <!-- Gold Gradients -->
+  <defs>
+    <radialGradient id="goldGradient">
+      <stop offset="0%" stop-color="#e5b98c"/>
+      <stop offset="100%" stop-color="transparent"/>
+    </radialGradient>
+  </defs>
+  
+  <!-- Code Symbols -->
+  <g opacity="0.08" fill="#e5b98c">
+    <text x="1200" y="400" font-family="monospace" font-size="120" transform="rotate(15 1200 400)">&lt;/&gt;</text>
+    <text x="400" y="300" font-family="monospace" font-size="80" transform="rotate(-10 400 300)">{ }</text>
+    <text x="1500" y="850" font-family="monospace" font-size="90" transform="rotate(8 1500 850)">01010</text>
+  </g>
+</svg>

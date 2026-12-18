@@ -1,0 +1,362 @@
+/* ========================================
+   DARK PREMIUM THEME OVERRIDES
+   ======================================== */
+
+/* Global Background & Text */
+body {
+    background: #0a0908;
+    color: #f7efe7;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #f7efe7;
+}
+
+/* Header Dark */
+.header {
+    background-color: rgba(10, 9, 8, 0.96) !important;
+    backdrop-filter: blur(24px) saturate(120%);
+    border-bottom: 1px solid rgba(229, 185, 140, 0.13);
+    box-shadow: none;
+}
+
+.logo-text {
+    color: #f7efe7 !important;
+}
+
+.logo-icon {
+    color: #e5b98c !important;
+}
+
+.menu a {
+    color: #f7efe7 !important;
+}
+
+.menu a:hover,
+.menu a.active {
+    color: #e5b98c !important;
+    background-color: rgba(229, 185, 140, 0.08);
+}
+
+/* Hero Section Dark */
+.hero {
+    background: linear-gradient(135deg, #1a1716 0%, #0f0d0c 50%, #1a1716 100%);
+    color: #f7efe7;
+}
+
+.hero::before {
+    background: radial-gradient(circle, rgba(229, 185, 140, 0.08) 0%, transparent 70%);
+}
+
+.hero::after {
+    background: radial-gradient(circle, rgba(229, 185, 140, 0.06) 0%, transparent 70%);
+}
+
+.hero-title {
+    color: #f7efe7;
+}
+
+.hero-subtitle {
+    color: #b8a99a;
+}
+
+/* Buttons Gold */
+.btn-primary {
+    background: linear-gradient(135deg, #e5b98c 0%, #c39867 50%, #a8805a 100%);
+    color: #0a0908;
+    box-shadow: 0 15px 50px rgba(229, 185, 140, 0.35), inset 0 1px 0 rgba(255,255,255,0.3);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #f0d4b3 0%, #e5b98c 50%, #c39867 100%);
+    box-shadow: 0 25px 70px rgba(229, 185, 140, 0.45), inset 0 1px 0 rgba(255,255,255,0.3);
+}
+
+.btn-secondary {
+    background-color: rgba(229, 185, 140, 0.08);
+    color: #e5b98c;
+    border: 2.5px solid rgba(229, 185, 140, 0.4);
+}
+
+.btn-secondary:hover {
+    background-color: rgba(229, 185, 140, 0.15);
+    color: #f0d4b3;
+    border-color: #e5b98c;
+}
+
+.btn-outline {
+    background-color: rgba(229, 185, 140, 0.05);
+    color: #e5b98c;
+    border: 2.5px solid rgba(229, 185, 140, 0.3);
+}
+
+.btn-outline:hover {
+    background-color: rgba(229, 185, 140, 0.12);
+    color: #f0d4b3;
+    border-color: #e5b98c;
+}
+
+/* Course Cards Dark */
+.course-card {
+    background: linear-gradient(145deg, rgba(30, 22, 17, 0.96), rgba(15, 11, 9, 0.96));
+    border: 1px solid rgba(229, 185, 140, 0.18);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.course-card:hover {
+    border-color: rgba(229, 185, 140, 0.5);
+    box-shadow: 0 30px 80px rgba(229, 185, 140, 0.2);
+}
+
+.course-card::before {
+    background: linear-gradient(90deg, #e5b98c, #ffc845);
+}
+
+.course-title {
+    color: #f7efe7;
+}
+
+.course-age {
+    color: #e5b98c;
+}
+
+.course-description {
+    color: #b8a99a;
+}
+
+/* CTA Section Dark Gold */
+.cta-section {
+    background: linear-gradient(135deg, #e5b98c 0%, #c39867 50%, #a8805a 100%);
+    color: #0a0908;
+}
+
+.cta-section h2 {
+    color: #0a0908;
+}
+
+.cta-section p {
+    color: #1a1716;
+}
+
+/* Footer Dark */
+.footer {
+    background-color: #050404;
+    color: #b8a99a;
+    border-top: 1px solid rgba(229, 185, 140, 0.18);
+}
+
+.footer h3 {
+    color: #f7efe7;
+}
+
+.footer a {
+    color: #b8a99a;
+}
+
+.footer a:hover {
+    color: #e5b98c;
+}
+
+.social-links a {
+    color: #e5b98c;
+}
+
+.social-links a:hover {
+    color: #f0d4b3;
+}
+
+/* Page Headers Dark */
+.page-header {
+    background: linear-gradient(135deg, #1a1716 0%, #0f0d0c 100%);
+    color: #f7efe7;
+}
+
+.page-header h1 {
+    color: #f7efe7;
+}
+
+.page-header p {
+    color: #b8a99a;
+}
+
+/* Forms Dark */
+.form-group input,
+.form-group select,
+.form-group textarea {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(229, 185, 140, 0.2);
+    color: #f7efe7;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #e5b98c;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.form-group label {
+    color: #f7efe7;
+}
+
+.form-message.success {
+    background-color: rgba(76, 175, 80, 0.15);
+    color: #81c784;
+    border-left: 4px solid #66bb6a;
+}
+
+.form-message.error {
+    background-color: rgba(229, 185, 140, 0.15);
+    color: #f0d4b3;
+    border-left: 4px solid #e5b98c;
+}
+
+/* Contact Card Dark */
+.contact-card {
+    background: linear-gradient(145deg, rgba(30, 22, 17, 0.96), rgba(15, 11, 9, 0.96));
+    border: 1px solid rgba(229, 185, 140, 0.18);
+    box-shadow: 0 20px 58px rgba(0, 0, 0, 0.3);
+}
+
+.contact-card h3 {
+    color: #f7efe7;
+}
+
+.contact-card p,
+.contact-card a {
+    color: #b8a99a;
+}
+
+.contact-card a:hover {
+    color: #e5b98c;
+}
+
+/* Teachers/Team Dark */
+.teacher-card {
+    background: linear-gradient(145deg, rgba(30, 22, 17, 0.96), rgba(13, 10, 8, 0.96));
+    border: 1px solid rgba(229, 185, 140, 0.18);
+}
+
+.teacher-card h3 {
+    color: #f7efe7;
+}
+
+.teacher-role {
+    color: #e5b98c;
+}
+
+.teacher-card p {
+    color: #b8a99a;
+}
+
+/* Challenge Page Dark */
+.challenge-card {
+    background: linear-gradient(145deg, rgba(29, 21, 16, 0.94), rgba(14, 10, 8, 0.97));
+    border: 1px solid rgba(229, 185, 140, 0.18);
+}
+
+.challenge-card.error {
+    border-color: #e5b98c;
+}
+
+.challenge-number {
+    background-color: #e5b98c;
+    color: #0a0908;
+}
+
+.promo-code {
+    background-color: #1a1716;
+    color: #e5b98c;
+}
+
+/* Pre/Code Dark */
+pre {
+    background-color: #1a1716;
+    color: #f7efe7;
+    border-left: 4px solid #e5b98c;
+}
+
+code {
+    background-color: #1a1716;
+    color: #e5b98c;
+}
+
+pre code {
+    background-color: transparent;
+    color: #f7efe7;
+}
+
+/* Sections with backgrounds */
+.courses-preview,
+.teachers,
+.section {
+    background-color: #0f0d0c;
+}
+
+/* Stats/Numbers */
+.stat-number {
+    color: #e5b98c;
+}
+
+/* Features/Benefits */
+.feature-icon {
+    color: #e5b98c;
+}
+
+/* Price Cards */
+.price-card {
+    background: linear-gradient(155deg, rgba(32, 23, 17, 0.96), rgba(13, 10, 8, 0.98));
+    border: 1px solid rgba(229, 185, 140, 0.20);
+}
+
+.price-card.highlight {
+    background: linear-gradient(135deg, #e5b98c 0%, #c39867 100%);
+    color: #0a0908;
+}
+
+.price-card.highlight h3,
+.price-card.highlight .price {
+    color: #0a0908;
+}
+
+/* Burger Menu Dark */
+.burger-menu span {
+    background-color: #f7efe7;
+}
+
+/* Mobile Menu Dark */
+@media (max-width: 768px) {
+    .menu {
+        background-color: #0a0908;
+        box-shadow: -5px 0 40px rgba(0, 0, 0, 0.5);
+    }
+}
+
+/* Selection Color */
+::selection {
+    background-color: rgba(229, 185, 140, 0.3);
+    color: #f7efe7;
+}
+
+::-moz-selection {
+    background-color: rgba(229, 185, 140, 0.3);
+    color: #f7efe7;
+}
+
+/* Scrollbar Dark */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0a0908;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #e5b98c;
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #f0d4b3;
+}

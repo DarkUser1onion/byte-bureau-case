@@ -1,0 +1,51 @@
+/* ========================================
+   CSS VARIABLES — DARK PREMIUM THEME
+   ======================================== */
+
+:root {
+    /* Dark Theme Colors */
+    --color-bg-dark: #0a0908;
+    --color-bg-darker: #050404;
+    --color-cream: #f7efe7;
+    --color-gold: #e5b98c;
+    --color-gold-dark: #c39867;
+    --color-line: rgba(229, 185, 140, 0.22);
+    
+    /* Primary & Secondary */
+    --color-primary: #e5b98c;
+    --color-primary-dark: #c39867;
+    --color-primary-light: #f0d4b3;
+    --color-secondary: #1a1716;
+    --color-secondary-light: #2d2724;
+    
+    /* Accent */
+    --color-accent: #ffc845;
+    --color-accent-dark: #e6b33d;
+    
+    /* Text Colors */
+    --color-text: #f7efe7;
+    --color-text-muted: #b8a99a;
+    --color-text-dark: #938475;
+    
+    /* Neutral Colors */
+    --color-white: #ffffff;
+    --color-gray-light: #1a1716;
+    --color-gray: #6c757d;
+    --color-gray-dark: #343a40;
+    --color-black: #0a0908;
+    
+    /* Fonts */
+    --font-heading: 'JetBrains Mono', monospace;
+    --font-body: 'Inter', sans-serif;
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --shadow-hover: 0 12px 48px rgba(229, 185, 140, 0.15);
+    
+    /* Transitions */
+    --transition-fast: all 0.15s ease;
+    --transition: all 0.3s ease;
+    --transition-slow: all 0.5s ease;
+}
