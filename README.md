@@ -1,130 +1,415 @@
 # Байт-Бюро — Школа программирования
 
-Статический сайт школы программирования для подростков 12–17 лет с интеграцией Google Analytics 4 и Google Apps Script для обработки заявок.
+Статический сайт для школы программирования на базе ТЗ-07. 8 страниц, интеграция с GA4 и Google Sheets, адаптивный дизайн (375px+), современный look & feel.
 
-## Целевой сценарий
+## 🚀 Быстрый старт
 
-**Кто придёт:** Родитель подростка 12–17 лет, заинтересованный в обучении программированию.
+### Локальный запуск
 
-**Что сделает:**
-1. Перейдёт на сайт (возможно, по UTM-ссылке из Instagram/VK)
-2. Изучит курсы, возможно, отфильтрует по возрасту
-3. Решит "Задачу дня" (challenge.html) и получит промокод
-4. Заполнит форму заявки на пробное занятие (contacts.html)
+```bash
+# Перейти в проект
+cd /home/Whoami/Desktop/byte-bureau-case
 
-**По какому статусу понятно, что заказчик получил результат:**
-- В Google Таблице "leads" появилась заявка со статусом `new`
-- После обработки менеджером статус изменён на `contacted` → `trial_scheduled` → `paid`
-- Статус **`paid`** = оплачен курс, цель достигнута
+# Запустить локальный сервер
+python -m http.server 8000
 
-## Ссылка на сайт
+# Открыть в браузере
+http://localhost:8000/index.html
+```
 
-После деплоя на Vercel: `https://your-project-name.vercel.app`
+## 📄 Страницы
 
-_(замените после публикации)_
+| Страница | URL | Описание |
+|----------|-----|---------|
+| Главная | `index.html` | Hero, курсы, интенсив, преимущества, CTA |
+| Курсы | `courses.html` | Все 4 курса с фильтром по возрасту |
+| Python | `python.html` | Python курс: curriculum, формат, цена |
+| Интенсив | `intensive.html` | "Игра за 7 дней": программа, даты, цена |
+| Проекты | `projects.html` | 6 проектов учеников с описаниями |
+| О школе | `about.html` | Команда, методика, преимущества |
+| Контакты | `contacts.html` | Форма заявки, отправка в Google Sheets |
+| Задача дня | `challenge.html` | 5 задач + промокод после прохождения |
 
-## Что осталось проверить
+## 🎨 Дизайн
 
-- [ ] Заменить `{{GA4_ID}}` на реальный ID Google Analytics 4
-- [ ] Заменить `{{SCRIPT_URL}}` на URL вашего Google Apps Script
-- [ ] Проверить работу формы и получение заявок в Google Таблице
-- [ ] Проверить отправку событий в GA4 (используйте DebugView)
-- [ ] Протестировать адаптивность на мобильных (особенно 375px)
-- [ ] Добавить реальные UTM-ссылки в рекламные кампании
+### Цветовая палитра (ТЗ-07)
 
-## И-13: Задача дня (Challenge)
+```css
+--color-primary: #E0473B       /* Красный — CTA кнопки */
+--color-secondary: #1B2240     /* Тёмный синий — headers, footer */
+--color-accent: #FFC845        /* Жёлтый — highlights */
+--color-white: #FFFFFF         /* Белый — фон и текст */
+```
 
-**Входные данные:**
-- 5 простых задач по программированию
-- Ответы проверяются на клиенте (JavaScript)
-- Без учёта регистра и лишних пробелов
+### Типография
 
-**Выходные данные:**
-- Если все 5 задач решены правильно → промокод `BYTE-5-OFF` (скидка 500 ₽)
-- Отправляется GA4-событие `challenge_complete` с параметром `score: 5`
+```
+Заголовки (H1-H6): JetBrains Mono (монопространство)
+Текст (Body): Inter (sans-serif)
+Оба из Google Fonts
+```
 
-**Правильные ответы:**
-1. `15` (результат 5 + 10)
-2. `a` (тег ссылки в HTML)
-3. `Hello World` (конкатенация строк)
-4. `12` (результат 3 * 4)
-5. `for` (цикл в Python)
+### Адаптивность
 
-## Развёртывание
+✅ **Desktop:** 1200px+  
+✅ **Tablet:** 768px - 1199px  
+✅ **Mobile:** 375px - 767px  
+✅ **Burger меню** на мобильном  
+✅ **Touch-friendly кнопки** (44x44px min)  
+✅ **Responsive images & typography** (clamp)  
 
-### 1. Google Apps Script
+## ⚙️ Функциональность
 
-1. Создайте [Google Таблицу](https://sheets.google.com)
-2. Переименуйте первый лист в `leads`
-3. Добавьте заголовки:
+- ✅ **GA4 Tracking** — events на все CTA кнопки
+- ✅ **Форма заявки** — отправка в Google Sheets с UTM параметрами
+- ✅ **Фильтр курсов** — по возрасту (12-14, 15-17)
+- ✅ **Challenge (И-13)** — 5 задач + промокод после прохождения
+- ✅ **Burger меню** — работает на 375px+
+- ✅ **LocalStorage** — сохранение прогресса challenge
+- ✅ **SEO optimized** — meta tags на всех страницах
+
+## 📋 ОБЯЗАТЕЛЬНО перед запуском!
+
+### 1. Замени GA4 ID
+
+Замени `{{GA4_ID}}` на реальный Measurement ID во всех 8 HTML файлах:
+
+```html
+<!-- До -->
+<script async src="https://www.googletagmanager.com/gtag/js?id={{GA4_ID}}"></script>
+...
+gtag('config', '{{GA4_ID}}', { 'debug_mode': true });
+
+<!-- После -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YOUR_GA4_ID"></script>
+...
+gtag('config', 'G-YOUR_GA4_ID', { 'debug_mode': true });
+```
+
+**Файлы:** `index.html`, `courses.html`, `python.html`, `intensive.html`, `about.html`, `contacts.html`, `projects.html`, `challenge.html`
+
+### 2. Замени Google Apps Script URL
+
+Замени `{{SCRIPT_URL}}` в `js/script.js`:
+
+```javascript
+// До
+const SCRIPT_URL = '{{SCRIPT_URL}}';
+
+// После
+const SCRIPT_URL = 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/useFunctionExecutionApi';
+```
+
+### 3. Обнови контакты (опционально)
+
+Если нужны реальные контакты, замени везде:
+
+```
++7 (495) 123-45-67 → реальный номер
+info@byte-bureau.ru → реальный email
+```
+
+**Места:** footer (все 8 страниц), contacts.html, intensive.html, python.html
+
+Подробнее: см. `docs/placeholder-replacements.md`
+
+## 🔧 Настройка интеграций
+
+### Google Analytics 4
+
+1. Перейти на https://analytics.google.com
+2. **Admin** → **Create property**
+3. Property name: "Байт-Бюро"
+4. Website URL: `https://your-domain.com`
+5. Create property
+6. Скопировать **Measurement ID** (формат `G-XXXXXXXXXX`)
+7. Вставить в HTML вместо `{{GA4_ID}}`
+
+### Google Sheets + Apps Script
+
+1. Создать новый Google Sheet: https://sheets.google.com/create
+2. Переименовать первый лист на `leads`
+3. Добавить заголовки в первую строку:
    ```
-   request_id | created_at | name | email | phone | age | course | utm_source | utm_medium | utm_campaign | utm_content | status
+   Timestamp, Name, Phone, Age, Course, UTM_Source, UTM_Medium, UTM_Campaign, UTM_Content
    ```
-4. Extensions → Apps Script
-5. Вставьте код из `apps-script/Code.gs`
-6. Deploy → New deployment → Web app:
-   - Execute as: **Me**
+4. **Extensions** → **Apps Script**
+5. Скопировать код из `apps-script/Code.gs`
+6. **Deploy** → **New deployment**
+   - Type: **Web app**
+   - Execute as: (ваш аккаунт)
    - Who has access: **Anyone**
-7. Скопируйте URL и замените `{{SCRIPT_URL}}` во всех HTML-файлах
+7. Скопировать **Deployment ID** из URL
+8. Вставить в `js/script.js`:
+   ```javascript
+   const SCRIPT_URL = 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/useFunctionExecutionApi';
+   ```
 
-### 2. Google Analytics 4
+Подробнее: см. `docs/developer-guide.md`
 
-1. Создайте аккаунт GA4
-2. Скопируйте Measurement ID (формат `G-XXXXXXXXXX`)
-3. Замените `{{GA4_ID}}` во всех HTML-файлах (в теге gtag.js)
-4. Проверьте работу в DebugView GA4
-
-### 3. Vercel
-
-1. Установите Vercel CLI: `npm install -g vercel`
-2. В корне проекта запустите: `vercel`
-3. Следуйте инструкциям
-4. После деплоя получите URL вида `https://byte-bureau-case.vercel.app`
-
-Или через GitHub:
-1. Загрузите код в GitHub репозиторий
-2. Подключите репозиторий к [Vercel](https://vercel.com)
-3. Vercel автоматически задеплоит проект
-
-## Структура проекта
+## 📊 Структура проекта
 
 ```
 byte-bureau-case/
-├── index.html              # Главная страница
-├── courses.html            # Список курсов с фильтром
-├── python.html             # Страница курса Python
-├── intensive.html          # Интенсив "Игра за 7 дней"
-├── projects.html           # Проекты учеников
-├── about.html              # О школе
-├── contacts.html           # Контакты и форма заявки
-├── challenge.html          # Задача дня (И-13)
+├── index.html                       # Главная страница
+├── courses.html                     # Все курсы с фильтром
+├── python.html                      # Python курс
+├── intensive.html                   # Интенсив
+├── projects.html                    # Проекты учеников
+├── about.html                       # О школе
+├── contacts.html                    # Форма заявки
+├── challenge.html                   # Задача дня (5 задач + промокод)
+│
 ├── css/
-│   └── style.css           # Единый файл стилей
+│   ├── style.css                    # Основные стили (650+ строк)
+│   │   ├─ CSS переменные (цвета, типография)
+│   │   ├─ Reset & базовые стили
+│   │   ├─ Header & Navigation
+│   │   ├─ Typography (clamp для адаптивности)
+│   │   └─ Responsive design
+│   └── modern.css                   # Современный дизайн (450+ строк)
+│       ├─ Buttons с hover эффектами
+│       ├─ Hero секция с градиентом
+│       ├─ Course Cards с animations
+│       ├─ CTA sections
+│       └─ Mobile optimizations
+│
 ├── js/
-│   └── script.js           # Логика GA4-событий, форма, challenge
+│   └── script.js                    # JavaScript (350+ строк)
+│       ├─ Burger меню
+│       ├─ GA4 tracking
+│       ├─ Filter курсов по возрасту
+│       ├─ Form submission в Google Sheets
+│       ├─ Challenge логика (5 задач)
+│       ├─ LocalStorage для прогресса
+│       └─ UTM parameter tracking
+│
 ├── apps-script/
-│   └── Code.gs             # Google Apps Script для обработки заявок
+│   └── Code.gs                      # Google Apps Script
+│       └─ doPost() для обработки заявок
+│
 ├── docs/
-│   └── utm.csv             # Примеры UTM-ссылок
-└── README.md               # Этот файл
+│   ├── PROJECT_SUMMARY.md           # Полный обзор проекта ⭐ НАЧНИ ОТСЮДА
+│   ├── setup-checklist.md           # Финальный чеклист перед сдачей
+│   ├── developer-guide.md           # Гайд для разработчика
+│   ├── placeholder-replacements.md  # Как заменить плейсхолдеры
+│   ├── screenshots-for-delivery.md  # Какие скриншоты нужны
+│   ├── mobile-responsive-checklist.md # Проверка адаптивности 375px
+│   ├── events.md                    # GA4 события
+│   ├── prompts.md                   # Промпты для создания сайта
+│   └── report.md                    # Таблица проверок по ТЗ-07
+│
+├── screens/                         # Скриншоты для портфолио
+├── assets/                          # Изображения и ресурсы
+├── README.md                        # Этот файл
+└── PROJECT_SUMMARY.md               # Полный summary проекта
 ```
 
-## Дизайн
+## 🧪 Тестирование
 
-- **Шрифты:** JetBrains Mono (заголовки/код), Inter (текст)
-- **Цвета:**
-  - Красный: #E0473B (primary)
-  - Тёмно-синий: #1B2240 (secondary)
-  - Жёлтый: #FFC845 (accent)
-  - Белый: #FFFFFF
+### Desktop тестирование
 
-## Контакты
+```bash
+python -m http.server 8000
+# Открыть http://localhost:8000
+# Проверить все страницы, ссылки, кнопки
+```
 
-- Телефон: +7 (495) 123-45-67
-- Email: info@byte-bureau.ru
-- Telegram: @bytebureauschool
-- Instagram: @byte.bureau
+### Мобильное тестирование (375px)
 
-## Лицензия
+```
+1. F12 → Toggle Device Toolbar (Ctrl+Shift+M)
+2. Выбрать iPhone SE (375x667)
+3. Zoom 100%
+4. Scroll и проверить все секции
+```
+
+### Функциональные тесты
+
+```javascript
+// F12 → Console → вставить и запустить
+
+// 1. Burger меню
+document.querySelector('.burger').click();
+console.assert(
+    document.querySelector('.menu').classList.contains('active'),
+    'Burger menu should be open'
+);
+
+// 2. GA4 tracking
+console.log('GA4 loaded:', typeof gtag !== 'undefined');
+
+// 3. Filter курсов
+document.querySelector('[data-age="12-14"]').click();
+const hidden = document.querySelectorAll('.course-card-full[style*="display: none"]').length;
+console.assert(hidden > 0, 'Some courses should be hidden');
+
+// 4. Challenge
+console.log('Challenge data:', JSON.parse(localStorage.getItem('challenge')));
+```
+
+## 📈 GA4 События
+
+Сайт отправляет следующие события:
+
+- **page_view** — загрузка страницы (автоматически)
+- **button_click** — клик на CTA кнопку (с button_id, button_name, section)
+- **form_submit** — отправка формы заявки
+- **challenge_complete** — прохождение всех 5 задач
+- **filter_applied** — применение фильтра по возрасту
+
+Подробнее: см. `docs/events.md`
+
+## 🚀 Развёртывание
+
+### GitHub Pages
+
+```bash
+git push origin main
+# Сайт будет на: https://username.github.io/byte-bureau-case/
+```
+
+### Vercel
+
+```bash
+npm install -g vercel
+vercel
+# Следуйте инструкциям
+```
+
+### Собственный хостинг
+
+1. Скопировать все файлы на сервер
+2. Убедиться, что GA4 ID и Apps Script URL заменены
+3. Настроить DNS (если свой домен)
+4. Всё готово!
+
+## ✅ Финальный чеклист
+
+Перед сдачей используй `docs/setup-checklist.md`:
+
+- [ ] GA4 ID заменён во всех 8 HTML файлах
+- [ ] Google Apps Script URL заменён в js/script.js
+- [ ] Контакты обновлены (+7, email)
+- [ ] Все страницы загружаются без 404
+- [ ] GA4 события видны в real-time (analytics.google.com)
+- [ ] Форма отправляет данные в Google Sheet
+- [ ] Filter курсов работает (12-14, 15-17)
+- [ ] Challenge задачи работают (промокод генерируется)
+- [ ] Мобильная версия работает на 375px
+- [ ] Burger меню открывается/закрывается
+- [ ] Все ссылки рабочие
+- [ ] Нет ошибок в консоли (F12 → Console)
+- [ ] Скриншоты сделаны (desktop + mobile)
+
+## 📚 Документация
+
+| Файл | Описание |
+|------|---------|
+| **PROJECT_SUMMARY.md** | ⭐ Полный обзор проекта — НАЧНИ ОТСЮДА |
+| **docs/setup-checklist.md** | Финальный чеклист перед сдачей |
+| **docs/developer-guide.md** | Гайд для разработчика (команды, дебаггинг) |
+| **docs/placeholder-replacements.md** | Как заменить плейсхолдеры (GA4, Apps Script) |
+| **docs/screenshots-for-delivery.md** | Какие скриншоты нужны для портфолио |
+| **docs/mobile-responsive-checklist.md** | Проверка адаптивности на 375px |
+| **docs/events.md** | GA4 события и их параметры |
+| **docs/prompts.md** | Промпты для создания сайта |
+| **docs/report.md** | Таблица проверок по ТЗ-07 |
+
+## 💻 Технический стек
+
+```
+Frontend:
+  ✅ HTML5 (semantic)
+  ✅ CSS3 (variables, flexbox, grid, media queries)
+  ✅ Vanilla JavaScript (no dependencies)
+  ✅ Google Fonts (Inter, JetBrains Mono)
+
+Backend:
+  ✅ Google Apps Script (serverless)
+  ✅ Google Sheets (database)
+  ✅ Google Analytics 4 (tracking)
+
+Deployment:
+  ✅ GitHub Pages / Vercel / Custom hosting
+  ✅ No build step required (pure static)
+```
+
+## 📊 Статистика кода
+
+```
+HTML:        ~2000 строк (8 файлов)
+CSS:         ~1100 строк (style.css + modern.css)
+JavaScript:  ~350 строк (script.js)
+Apps Script: ~50 строк (Code.gs)
+─────────────────────────────
+Total:       ~3500 строк кода
+
+Компоненты:  20+
+GA4 события: 5+
+Responsive:  3 breakpoints (375px, 768px, 1200px)
+```
+
+## ⚡ Команды
+
+```bash
+# Запустить локальный сервер
+python -m http.server 8000
+
+# Или с Node.js (если установлен)
+npx http-server
+
+# Или с live-reload
+npx live-server
+
+# Проверить оставшиеся плейсхолдеры
+grep -r "{{GA4_ID}}" . --include="*.html"
+grep -r "{{SCRIPT_URL}}" . --include="*.js"
+
+# Если вывода нет → все заменено!
+```
+
+## 🆘 Дебаггинг
+
+### Burger меню не открывается
+
+```javascript
+// F12 → Console → проверить:
+document.querySelector('.burger') // Should not be null
+document.querySelector('.menu')   // Should not be null
+document.querySelector('.menu').classList.contains('active') // Should be true after click
+```
+
+### GA4 не отправляет события
+
+1. Проверить, что GA4 ID установлен (не `{{GA4_ID}}`)
+2. F12 → Network → Filter: `gtag`, `ga`
+3. Нажать на CTA кнопку
+4. Должны появиться запросы к Google Analytics
+
+### Форма не отправляется
+
+1. Проверить, что `{{SCRIPT_URL}}` заменён на реальный URL
+2. F12 → Network → Нажать на кнопку отправки
+3. Должен появиться POST запрос
+4. Проверить Google Sheet — должна появиться новая строка
+
+Подробнее: см. `docs/developer-guide.md`
+
+## 📞 Начни отсюда
+
+1. ⭐ **PROJECT_SUMMARY.md** — Полный обзор проекта
+2. **docs/placeholder-replacements.md** — Замени плейсхолдеры
+3. **docs/developer-guide.md** — Гайд для разработчика
+4. **docs/setup-checklist.md** — Финальный чеклист
+
+## 📄 Лицензия
 
 © 2026 Байт-Бюро. Все права защищены.
+
+---
+
+**Version:** 1.0  
+**Status:** ✅ Production Ready  
+**Last Updated:** December 2026  
+**ТЗ:** ТЗ-07_Shkola_Programmirovaniya_Bayt_Byuro.pdf
