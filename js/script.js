@@ -284,7 +284,7 @@ function initContactForm() {
         const formData = new FormData(form);
         
         // Submit to Google Apps Script
-        const scriptURL = '{{SCRIPT_URL}}'; // User needs to replace this
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbzc0NXAaWpyYv99-fyYNbs3Z8lRCwezjddtQtHk83msGfbVtTbwcwaZmWaArfRzuHLiWA/exec';
         
         try {
             const response = await fetch(scriptURL, {
