@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О школе — Байт-Бюро</title>
+    <meta name="description" content="Узнайте больше о школе программирования Байт-Бюро: преподаватели, методика, формат занятий">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{GA4_ID}}"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', '{{GA4_ID}}', { 'debug_mode': true });
+    </script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <a href="index.html">
+                        <span class="logo-icon">&lt;/&gt;</span>
+                        <span class="logo-text">Байт-Бюро</span>
+                    </a>
+                </div>
+                <button class="burger" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="menu">
+                    <li><a href="courses.html">Курсы</a></li>
+                    <li><a href="intensive.html">Интенсив</a></li>
+                    <li><a href="projects.html">Проекты</a></li>
+                    <li><a href="about.html" class="active">О школе</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                    <li><a href="challenge.html" class="challenge-link"> Задача дня</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>О школе Байт-Бюро</h1>
+                <p>Мы учим подростков программировать с 2020 года</p>
+            </div>
+        </section>
+
+        <section class="about-content">
+            <div class="container">
+                <div class="about-text">
+                    <h2>Наша миссия</h2>
+                    <p>Мы верим, что программирование — это не только профессия будущего, но и способ мышления. Наша цель — научить подростков создавать свои проекты, решать задачи нестандартно и не бояться технологий.</p>
+                    <p>За четыре года через Байт-Бюро прошли более 500 учеников. Многие из них продолжили обучение в IT-вузах, участвуют в олимпиадах и уже сейчас создают собственные стартапы.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">учеников</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">4 года</div>
+                        <div class="stat-label">опыта</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">95%</div>
+                        <div class="stat-label">завершают курс</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">4–6</div>
+                        <div class="stat-label">человек в группе</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="teachers">
+            <div class="container">
+                <h2 class="section-title">Наши преподаватели</h2>
+                <p class="section-subtitle">Практикующие разработчики с опытом работы в IT и педагогическим талантом</p>
+                <div class="teachers-grid">
+                    <div class="teacher-card">
+                        <div class="teacher-avatar">Преподаватель</div>
+                        <h3>Дмитрий Иванов</h3>
+                        <p class="teacher-role">Python, ИИ</p>
+                        <p>5+ лет разработки на Python, специалист по машинному обучению в tech-компании. Преподаёт программирование 3 года.</p>
+                    </div>
+                    <div class="teacher-card">
+                        <div class="teacher-avatar">Преподаватель</div>
+                        <h3>Анна Петрова</h3>
+                        <p class="teacher-role">Веб-разработка</p>
+                        <p>Frontend-разработчик с 7-летним опытом. Создаёт сайты для крупных брендов. Любит делиться знаниями с подростками.</p>
+                    </div>
+                    <div class="teacher-card">
+                        <div class="teacher-avatar">Преподаватель</div>
+                        <h3>Сергей Николаев</h3>
+                        <p class="teacher-role">Godot, GameDev</p>
+                        <p>Инди-разработчик игр, опубликовал 3 игры в Steam. Участник GameDev-сообщества и наставник начинающих.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-it-works">
+            <div class="container">
+                <h2 class="section-title">Как проходят занятия</h2>
+                <div class="process-steps">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Теория</h3>
+                            <p>Преподаватель объясняет новую тему простым языком с примерами из жизни. 15–20 минут.</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Практика</h3>
+                            <p>Ученики выполняют задания вместе с преподавателем, задают вопросы. 40–50 минут.</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Самостоятельная работа</h3>
+                            <p>Каждый работает над своим проектом, преподаватель помогает индивидуально. 20–25 минут.</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Обратная связь</h3>
+                            <p>Разбор результатов, ответы на вопросы, домашнее задание. Поддержка в чате между занятиями.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="values">
+            <div class="container">
+                <h2 class="section-title">Наши принципы</h2>
+                <div class="values-grid">
+                    <div class="value-item">
+                        <div class="value-icon"></div>
+                        <h3>Практика важнее теории</h3>
+                        <p>Мы не заставляем зубрить синтаксис — мы учим создавать реальные проекты.</p>
+                    </div>
+                    <div class="value-item">
+                        <div class="value-icon"></div>
+                        <h3>Уважение к ученику</h3>
+                        <p>Каждый идёт в своём темпе. Не ругаем за ошибки — помогаем их исправить.</p>
+                    </div>
+                    <div class="value-item">
+                        <div class="value-icon"></div>
+                        <h3>Мотивация через интерес</h3>
+                        <p>Создаём игры, ботов, сайты — то, что интересно подросткам, а не скучные учебные примеры.</p>
+                    </div>
+                    <div class="value-item">
+                        <div class="value-icon"></div>
+                        <h3>Развитие мышления</h3>
+                        <p>Программирование — это не цель, а инструмент. Учим думать, решать задачи, не сдаваться.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="container">
+                <h2>Присоединяйтесь к Байт-Бюро</h2>
+                <p>Запишитесь на бесплатное пробное занятие и убедитесь сами</p>
+                <button class="btn btn-primary btn-large cta-button" data-button-id="about_cta" data-button-name="Записаться на пробное" data-section="cta_section" onclick="location.href='contacts.html'">Записаться на пробное занятие</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <span class="logo-icon">&lt;/&gt;</span>
+                        <span class="logo-text">Байт-Бюро</span>
+                    </div>
+                    <p>Школа программирования для подростков 12–17 лет</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="courses.html">Курсы</a></li>
+                        <li><a href="intensive.html">Интенсив</a></li>
+                        <li><a href="projects.html">Проекты</a></li>
+                        <li><a href="about.html">О школе</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><a href="contacts.html">Оставить заявку</a></li>
+                        <li><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+                        <li><a href="mailto:info@byte-bureau.ru">info@byte-bureau.ru</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Байт-Бюро. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
