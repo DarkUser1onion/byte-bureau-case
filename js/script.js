@@ -293,7 +293,7 @@ function initContactForm() {
         formData.append('utm_content', utm.utm_content);
         
         // Submit to Google Apps Script с /exec (работает с FormData)
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbztXFK_S2Em2dOkfqZrRK0RnPYncxRu8Ogit6s2zATRIp6R_rfs10r40OJKQvOJzbAOcA/exec';
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbwNwkBQl7dStnFZVFOSg9QMIutFa0qL1F6Im1U2Ut7fvS1x8f109JDrK6ajHD-YjCfLqg/exec';
         
         try {
             const response = await fetch(scriptURL, {
