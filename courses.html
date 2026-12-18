@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Курсы программирования — Байт-Бюро</title>
+    <meta name="description" content="Python, веб-разработка, игры на Godot, ИИ — выберите курс для подростка 12-17 лет">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{GA4_ID}}"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', '{{GA4_ID}}', { 'debug_mode': true });
+    </script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <a href="index.html">
+                        <span class="logo-icon">&lt;/&gt;</span>
+                        <span class="logo-text">Байт-Бюро</span>
+                    </a>
+                </div>
+                <button class="burger" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="menu">
+                    <li><a href="courses.html" class="active">Курсы</a></li>
+                    <li><a href="intensive.html">Интенсив</a></li>
+                    <li><a href="projects.html">Проекты</a></li>
+                    <li><a href="about.html">О школе</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                    <li><a href="challenge.html" class="challenge-link"> Задача дня</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Наши курсы</h1>
+                <p>Выберите направление обучения для вашего ребёнка</p>
+            </div>
+        </section>
+
+        <section class="courses-filter">
+            <div class="container">
+                <div class="filter-panel">
+                    <span class="filter-label">Фильтр по возрасту:</span>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-age="all">Все курсы</button>
+                        <button class="filter-btn" data-age="12-14">12–14 лет</button>
+                        <button class="filter-btn" data-age="15-17">15–17 лет</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="courses-list">
+            <div class="container">
+                <div class="courses-grid">
+                    <!-- Python -->
+                    <div class="course-card-full" data-min-age="12" data-max-age="17">
+                        <div class="course-header">
+                            <div class="course-icon-large"></div>
+                            <div>
+                                <h3>Python — основы программирования</h3>
+                                <p class="course-meta">12–17 лет • 3 месяца • 12 занятий</p>
+                            </div>
+                        </div>
+                        <div class="course-body">
+                            <p>Изучите самый популярный язык программирования с нуля. Создавайте игры, приложения и ботов.</p>
+                            <ul class="course-topics">
+                                <li>Переменные, циклы, условия</li>
+                                <li>Функции и модули</li>
+                                <li>ООП (классы и объекты)</li>
+                                <li>Работа с файлами и API</li>
+                                <li>Финальный проект: Telegram-бот или игра</li>
+                            </ul>
+                            <div class="course-footer">
+                                <div class="course-price">
+                                    <span class="price-amount">6 900 ₽</span>
+                                    <span class="price-period">/месяц</span>
+                                    <span class="price-discount">или 6 200 ₽/мес за 3 месяца</span>
+                                </div>
+                                <a href="python.html" class="btn btn-primary cta-button" data-button-id="course_detail_python" data-button-name="Подробнее о Python" data-section="courses">Подробнее</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Web -->
+                    <div class="course-card-full" data-min-age="13" data-max-age="17">
+                        <div class="course-header">
+                            <div class="course-icon-large"></div>
+                            <div>
+                                <h3>Веб-разработка (HTML/CSS/JS)</h3>
+                                <p class="course-meta">13–17 лет • 3 месяца • 12 занятий</p>
+                            </div>
+                        </div>
+                        <div class="course-body">
+                            <p>Создавайте современные сайты и веб-приложения. От вёрстки до интерактивности.</p>
+                            <ul class="course-topics">
+                                <li>HTML: структура веб-страниц</li>
+                                <li>CSS: стили, анимации, адаптивность</li>
+                                <li>JavaScript: интерактивность и программирование</li>
+                                <li>Работа с формами и API</li>
+                                <li>Финальный проект: личный сайт или landing page</li>
+                            </ul>
+                            <div class="course-footer">
+                                <div class="course-price">
+                                    <span class="price-amount">6 900 ₽</span>
+                                    <span class="price-period">/месяц</span>
+                                    <span class="price-discount">или 6 200 ₽/мес за 3 месяца</span>
+                                </div>
+                                <button class="btn btn-primary cta-button" data-button-id="course_enroll_web" data-button-name="Записаться на Веб" data-section="courses" onclick="location.href='contacts.html'">Записаться</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Godot -->
+                    <div class="course-card-full" data-min-age="12" data-max-age="16">
+                        <div class="course-header">
+                            <div class="course-icon-large"></div>
+                            <div>
+                                <h3>Создание игр на Godot</h3>
+                                <p class="course-meta">12–16 лет • 3 месяца • 12 занятий</p>
+                            </div>
+                        </div>
+                        <div class="course-body">
+                            <p>Разрабатывайте 2D и 3D игры в современном движке Godot. От идеи до релиза.</p>
+                            <ul class="course-topics">
+                                <li>Введение в Godot Engine</li>
+                                <li>Создание персонажей и анимации</li>
+                                <li>Физика, столкновения, управление</li>
+                                <li>Игровая логика на GDScript</li>
+                                <li>Финальный проект: своя 2D-игра</li>
+                            </ul>
+                            <div class="course-footer">
+                                <div class="course-price">
+                                    <span class="price-amount">6 900 ₽</span>
+                                    <span class="price-period">/месяц</span>
+                                    <span class="price-discount">или 6 200 ₽/мес за 3 месяца</span>
+                                </div>
+                                <button class="btn btn-primary cta-button" data-button-id="course_enroll_godot" data-button-name="Записаться на Godot" data-section="courses" onclick="location.href='contacts.html'">Записаться</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI -->
+                    <div class="course-card-full" data-min-age="14" data-max-age="17">
+                        <div class="course-header">
+                            <div class="course-icon-large"></div>
+                            <div>
+                                <h3>Искусственный интеллект на Python</h3>
+                                <p class="course-meta">14–17 лет • 3 месяца • 12 занятий</p>
+                            </div>
+                        </div>
+                        <div class="course-body">
+                            <p>Изучите машинное обучение и создавайте умные приложения с использованием ИИ.</p>
+                            <ul class="course-topics">
+                                <li>Основы машинного обучения</li>
+                                <li>Работа с данными (pandas, numpy)</li>
+                                <li>Нейронные сети и deep learning</li>
+                                <li>Компьютерное зрение и NLP</li>
+                                <li>Финальный проект: AI-приложение</li>
+                            </ul>
+                            <div class="course-footer">
+                                <div class="course-price">
+                                    <span class="price-amount">6 900 ₽</span>
+                                    <span class="price-period">/месяц</span>
+                                    <span class="price-discount">или 6 200 ₽/мес за 3 месяца</span>
+                                </div>
+                                <button class="btn btn-primary cta-button" data-button-id="course_enroll_ai" data-button-name="Записаться на ИИ" data-section="courses" onclick="location.href='contacts.html'">Записаться</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="no-courses-message" style="display: none;">
+                    <p>По выбранному фильтру курсов не найдено. Попробуйте изменить возраст.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="container">
+                <h2>Не знаете, какой курс выбрать?</h2>
+                <p>Запишитесь на бесплатное пробное занятие — мы поможем определиться</p>
+                <button class="btn btn-primary btn-large cta-button" data-button-id="courses_cta" data-button-name="Записаться на пробное" data-section="cta_section" onclick="location.href='contacts.html'">Записаться на пробное занятие</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <span class="logo-icon">&lt;/&gt;</span>
+                        <span class="logo-text">Байт-Бюро</span>
+                    </div>
+                    <p>Школа программирования для подростков 12–17 лет</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="courses.html">Курсы</a></li>
+                        <li><a href="intensive.html">Интенсив</a></li>
+                        <li><a href="projects.html">Проекты</a></li>
+                        <li><a href="about.html">О школе</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><a href="contacts.html">Оставить заявку</a></li>
+                        <li><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+                        <li><a href="mailto:info@byte-bureau.ru">info@byte-bureau.ru</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Байт-Бюро. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
