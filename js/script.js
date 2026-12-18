@@ -294,7 +294,7 @@ function initContactForm() {
         };
         
         // Submit to Google Apps Script
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbzc0NXAaWpyYv99-fyYNbs3Z8lRCwezjddtQtHk83msGfbVtTbwcwaZmWaArfRzuHLiWA/exec';
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbzc0NXAaWpyYv99-fyYNbs3Z8lRCwezjddtQtHk83msGfbVtTbwcwaZmWaArfRzuHLiWA/useFunctionExecutionApi';
         
         try {
             const response = await fetch(scriptURL, {

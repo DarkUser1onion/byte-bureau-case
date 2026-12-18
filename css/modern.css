@@ -41,9 +41,9 @@
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, #E0473B 0%, #d1332e 50%, #c82a1f 100%);
+    background: linear-gradient(135deg, #D84C42 0%, #c1372d 50%, #a92a1f 100%);
     color: var(--color-white);
-    box-shadow: 0 15px 50px rgba(224, 71, 59, 0.35), inset 0 1px 0 rgba(255,255,255,0.3);
+    box-shadow: 0 15px 50px rgba(216, 76, 66, 0.35), inset 0 1px 0 rgba(255,255,255,0.3);
     position: relative;
 }
 
@@ -65,9 +65,9 @@
 }
 
 .btn-primary:hover {
-    background: linear-gradient(135deg, #d1332e 0%, #c82a1f 50%, #b51d0f 100%);
+    background: linear-gradient(135deg, #c1372d 0%, #a92a1f 50%, #912110 100%);
     transform: translateY(-4px);
-    box-shadow: 0 25px 70px rgba(224, 71, 59, 0.45), inset 0 1px 0 rgba(255,255,255,0.3);
+    box-shadow: 0 25px 70px rgba(216, 76, 66, 0.45), inset 0 1px 0 rgba(255,255,255,0.3);
 }
 
 .btn-primary:active {
@@ -239,6 +239,10 @@
     font-weight: 900;
     color: var(--color-secondary);
     letter-spacing: -0.5px;
+    word-wrap: break-word;
+    word-break: break-word;
+    line-height: 1.3;
+    padding: 0 1rem;
 }
 
 .section-subtitle {
@@ -335,7 +339,7 @@
 
 /* ========== CTA SECTION ========== */
 .cta-section {
-    background: linear-gradient(135deg, #E0473B 0%, #d1332e 50%, #c82a1f 100%);
+    background: linear-gradient(135deg, #D84C42 0%, #c1372d 50%, #a92a1f 100%);
     color: var(--color-white);
     text-align: center;
     padding: 5rem 2rem;
