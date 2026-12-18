@@ -1,152 +1,112 @@
-# GA4-события по ТЗ-07
+# Google Analytics 4 Events
 
-## Таблица событий
+## GA4 ID
+**G-JW7BXWRL46**
 
-| Событие | Параметры | Где реализовано | Статус | Примечания |
-|---------|-----------|----------------|--------|------------|
-| **age_filter** | `age_group`: 'all' \| '12-14' \| '15-17'<br>`page_section`: 'courses' | `courses.html`<br>Функция `trackAgeFilter()` в `js/script.js` | ✅ Готово | Отправляется при клике на фильтр возраста |
-| **cta_click** | `button_id`: string<br>`button_name`: string<br>`page_section`: string | Все страницы<br>Функция `trackCTAClick()` в `js/script.js` | ✅ Готово | Все CTA-кнопки имеют data-атрибуты |
-| **form_start** | `form_id`: 'contact_form' | `contacts.html`<br>Функция `trackFormStart()` в `js/script.js` | ✅ Готово | Отправляется при первом фокусе на поле формы |
-| **generate_lead** | `lead_source`: 'contact_form'<br>`request_id`: string<br>`course`: string | `contacts.html`<br>Функция `trackGenerateLead()` в `js/script.js` | ✅ Готово | Отправляется после успешного ответа от сервера |
-| **form_error** | `error`: 'validation' \| 'server' \| 'network' | `contacts.html`<br>Функция `trackFormError()` в `js/script.js` | ✅ Готово | Валидация, ошибки сервера, сетевые ошибки |
-| **challenge_complete** | `score`: 5 | `challenge.html`<br>Функция `trackChallengeComplete()` в `js/script.js` | ✅ Готово | Только при решении всех 5 задач |
+## Отслеживаемые события
 
----
-
-## Детализация событий
-
-### 1. age_filter
-**Описание:** Пользователь выбирает фильтр по возрасту на странице курсов.
-
-**Реализация:**
+### 1. form_start
+**Когда:** Когда пользователь кликает на первое поле формы
+**Параметры:**
 ```javascript
-// courses.html
-<button class="filter-btn" data-age="12-14">12–14 лет</button>
-
-// js/script.js
-function trackAgeFilter(ageGroup) {
-  gtag('event', 'age_filter', {
-    age_group: ageGroup,
-    page_section: 'courses'
-  });
+{
+  form_id: 'contact_form'
 }
 ```
+**Код:** js/script.js, функция trackFormStart()
 
-**Тестирование:** Кликнуть на любой фильтр на /courses.html, проверить в GA4 DebugView.
+### 2. form_submit
+**Когда:** При успешной отправке формы
+**Параметры:**
+```javascript
+{
+  course: 'Python',
+  event_category: 'engagement'
+}
+```
+**Код:** js/script.js, функция trackGenerateLead()
 
----
+### 3. form_error
+**Когда:** При ошибке заполнения или отправки формы
+**Параметры:**
+```javascript
+{
+  error: 'validation' | 'server' | 'network'
+}
+```
+**Код:** js/script.js, функция trackFormError()
 
-### 2. cta_click
-**Описание:** Клик по любой кнопке с призывом к действию.
+### 4. view_item
+**Когда:** Просмотр страницы курса
+**Параметры:**
+```javascript
+{
+  items: [{
+    item_id: 'python',
+    item_name: 'Python',
+    item_category: 'Course'
+  }]
+}
+```
+**Код:** js/script.js
 
-**Реализация:**
+### 5. view_item_list
+**Когда:** Просмотр списка курсов
+**Параметры:**
+```javascript
+{
+  items: Array,
+  item_list_name: 'Courses'
+}
+```
+**Код:** js/script.js
+
+### 6. generate_lead
+**Когда:** Успешная отправка заявки
+**Параметры:**
+```javascript
+{
+  currency: 'RUB',
+  value: 6200,
+  course: 'Python'
+}
+```
+**Код:** js/script.js
+
+## Настройка в HTML
+
+На всех страницах подключена GA4:
 ```html
-<!-- Пример кнопки -->
-<button class="cta-button" 
-        data-button-id="hero_trial" 
-        data-button-name="Записаться на пробное" 
-        data-section="hero">
-  Записаться на пробное занятие
-</button>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JW7BXWRL46"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JW7BXWRL46', { 'debug_mode': true });
+</script>
 ```
 
-**Тестирование:** Кликнуть на любую CTA-кнопку на сайте.
+## Debug режим
 
----
+В текущей версии включён debug_mode: true для разработки.
 
-### 3. form_start
-**Описание:** Первое взаимодействие с формой заявки в сессии.
-
-**Реализация:**
+**Как отключить для production:**
 ```javascript
-let formStartTracked = false;
-function trackFormStart() {
-  if (!formStartTracked) {
-    gtag('event', 'form_start', { form_id: 'contact_form' });
-    formStartTracked = true;
-  }
-}
+gtag('config', 'G-JW7BXWRL46', { 'debug_mode': false });
 ```
 
-**Тестирование:** Сфокусироваться на любом поле формы на /contacts.html.
+## Тестирование
 
----
+1. Откройте Google Analytics 4 → Real-time
+2. Заполните форму на contacts.html
+3. Вы должны увидеть события в Real-time
 
-### 4. generate_lead
-**Описание:** Успешная отправка формы заявки.
+## Проверка UTM параметров
 
-**Реализация:**
-```javascript
-function trackGenerateLead(requestId, course) {
-  gtag('event', 'generate_lead', {
-    lead_source: 'contact_form',
-    request_id: requestId,
-    course: course
-  });
-}
-```
+События автоматически передают:
+- utm_source
+- utm_medium
+- utm_campaign
+- utm_content
 
-**Тестирование:** Заполнить и отправить форму на /contacts.html.
-
----
-
-### 5. form_error
-**Описание:** Ошибка при отправке формы.
-
-**Типы ошибок:**
-- `validation` — не заполнены обязательные поля
-- `server` — сервер вернул {ok: false}
-- `network` — ошибка сети (fetch failed)
-
-**Тестирование:** Попробовать отправить форму с пустыми полями.
-
----
-
-### 6. challenge_complete
-**Описание:** Решение всех 5 задач на странице challenge.
-
-**Реализация:**
-```javascript
-function trackChallengeComplete(score) {
-  gtag('event', 'challenge_complete', { score: score });
-}
-```
-
-**Тестирование:** Решить все 5 задач на /challenge.html.
-
----
-
-## Стандартные события GA4 (Enhanced Measurement)
-
-| Событие | Описание | Статус |
-|---------|----------|--------|
-| page_view | Просмотр страницы | ✅ Автоматически |
-| scroll | Прокрутка на 90% | ✅ Автоматически |
-| click | Клик по исходящим ссылкам | ✅ Автоматически |
-| file_download | Скачивание файлов | ⚠️ Нет файлов для скачивания |
-
----
-
-## Проверка работы событий
-
-1. **GA4 DebugView:**
-   ```
-   Настройки → DebugView
-   ```
-
-2. **Включить debug_mode:**
-   ```html
-   <!-- В head всех HTML-файлов -->
-   gtag('config', 'G-GS09F8DF6E', { 'debug_mode': true });
-   ```
-
-3. **Тест-чеклист:**
-   - [ ] age_filter (клик на фильтр на /courses.html)
-   - [ ] cta_click (клик на любую кнопку)
-   - [ ] form_start (фокус на поле формы)
-   - [ ] generate_lead (успешная отправка формы)
-   - [ ] form_error (ошибка валидации)
-   - [ ] challenge_complete (решение 5 задач)
-
-4. **После проверки:**
-   Убрать `debug_mode: true` из production-кода.
+Это помогает отслеживать источник трафика.
