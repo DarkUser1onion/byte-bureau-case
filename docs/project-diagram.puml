@@ -1,0 +1,97 @@
+@startuml project-architecture
+!theme plain
+
+skinparam backgroundColor #0d0d0d
+skinparam defaultFontColor #ffffff
+skinparam arrowColor #ffc107
+
+skinparam packageBackgroundColor #1a1a1a
+skinparam packageFontColor #ffffff
+skinparam packageBorderColor #ffc107
+
+skinparam componentBackgroundColor #1a1a1a
+skinparam componentFontColor #ffffff
+skinparam componentBorderColor #ffc107
+
+title Байт-Бюро — Архитектура проекта
+
+package "Frontend (Static)" {
+    [index.html] as index
+    [courses.html] as courses
+    [python.html] as python
+    [intensive.html] as intensive
+    [projects.html] as projects
+    [about.html] as about
+    [contacts.html] as contacts
+    [challenge.html] as challenge
+    [404.html] as error404
+    [privacy.html] as privacy
+
+    package "CSS" {
+        [modern.css] as modern
+        [style.css] as style
+        [ultra-premium.css] as premium
+    }
+
+    package "JavaScript" {
+        [script.js] as js_main
+        [burger.js] as burger
+        [courses-filter.js] as courses_filter
+    }
+
+    package "Assets" {
+        [icon.svg] as icon
+        [*.png] as png_assets
+        [*.jpg] as jpg_assets
+    }
+}
+
+package "Analytics" {
+    [Google Analytics 4] as GA4
+
+    GA4 <- index : page_view
+    GA4 <- contacts : form events
+}
+
+package "Backend (Serverless)" {
+    [Google Apps Script] as GAS
+    [Google Sheets] as sheets
+
+    GAS --> sheets : POST /exec
+}
+
+package "Deployment" {
+    [Vercel] as hosting
+    hosting --> index : https://byte-bureau-case.vercel.app
+}
+
+index --> premium
+index --> js_main
+index --> GA4
+index --> error404
+index --> privacy
+
+contacts --> js_main
+js_main --> GAS : FormData POST
+GAS --> sheets : save lead
+
+courses --> courses_filter
+python --> js_main
+challenge --> js_main
+
+note right of premium
+  Ultra-premium дизайн:
+  • Фон: #0d0d0d
+  • Текст: #ffffff
+  • Акцент: #ffc107
+  • Шрифты: Cormorant Garamond + Inter
+end note
+
+note right of GAS
+  Google Apps Script:
+  • doPost(e) handler
+  • CORS enabled
+  • Save to "leads" sheet
+end note
+
+@enduml

@@ -1,0 +1,7 @@
+utm_source,utm_medium,utm_campaign,utm_content,description
+vk,social,summer_promo,button_top,Заявка из ВК (кнопка в шапке)
+telegram,social,summer_promo,button_cta,Заявка из Телеграм (CTA кнопка)
+yandex,cpc,summer_promo,search_result,Заявка из Яндекс.Директ
+google,cpc,summer_promo,search_result,Заявка из Google Ads
+email,email,newsletter_dec,footer_form,Заявка из email рассылки
+direct,none,brand,promo_page,Прямой переход на сайт
